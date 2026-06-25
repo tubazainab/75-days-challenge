@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>75 Days Challenge Tracker | Forge Your Discipline</title>
+  <meta name="description" content="Track your 75‑day habit challenge progress with this premium, interactive, dark-mode dashboard. Set habits, track streaks, and build daily discipline." />
+  
+  <!-- Google Fonts: Outfit (headings, numbers) & Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background effects -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-icon">🔥</span>
+        <h1 class="title">75 DAYS <span class="accent-text">CHALLENGE</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="settingsBtn" class="btn btn-secondary" aria-label="Open settings">
+          <span class="btn-icon">⚙️</span> Settings
+        </button>
+        <button id="themeToggle" class="theme-toggle btn btn-icon-only" aria-label="Toggle light/dark theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main class="dashboard">
+    <!-- Row 1: Statistics -->
+    <section class="stats-section" aria-label="Statistics Dashboard">
+      <!-- Progress Circular Card -->
+      <div class="card card-progress" id="progressCard">
+        <div class="progress-ring-container">
+          <svg class="progress-ring" width="130" height="130">
+            <circle class="progress-ring-bg" stroke="var(--bg-glass-border)" stroke-width="10" fill="transparent" r="54" cx="65" cy="65"/>
+            <circle class="progress-ring-fg" stroke="url(#progress-gradient)" stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-width="10" stroke-linecap="round" fill="transparent" r="54" cx="65" cy="65"/>
+            <defs>
+              <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-primary)" />
+                <stop offset="100%" stop-color="var(--accent-secondary)" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="progress-text-container">
+            <span class="progress-percent" id="progressPercent">0%</span>
+            <span class="progress-label">completed</span>
+          </div>
+        </div>
+        <div class="progress-details">
+          <h3>Overall Progress</h3>
+          <p class="text-muted"><span id="daysCompletedLabel">0</span> of 75 Days Done</p>
+        </div>
+      </div>
+
+      <!-- Streak Card -->
+      <div class="card card-stat streak-card">
+        <div class="stat-icon-wrapper red-glow">🔥</div>
+        <div class="stat-info">
+          <span class="stat-number" id="streak">0</span>
+          <span class="stat-label">Current Streak</span>
+        </div>
+      </div>
+
+      <!-- Completed Days Card -->
+      <div class="card card-stat completed-card">
+        <div class="stat-icon-wrapper green-glow">✓</div>
+        <div class="stat-info">
+          <span class="stat-number" id="completed">0</span>
+          <span class="stat-label">Days Succeeded</span>
+        </div>
+      </div>
+
+      <!-- Remaining Days Card -->
+      <div class="card card-stat remaining-card">
+        <div class="stat-icon-wrapper blue-glow">⏳</div>
+        <div class="stat-info">
+          <span class="stat-number" id="remaining">75</span>
+          <span class="stat-label">Days Remaining</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Interactive Day Details & Grid -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Daily Tracker Card -->
+      <section class="tracker-column" aria-label="Daily Checklist">
+        <div class="card daily-tracker">
+          <div class="tracker-header">
+            <div class="tracker-title-area">
+              <span class="badge" id="dayStatusBadge">Active</span>
+              <h2 class="section-title" id="dayTitle">Day 1</h2>
+              <p class="tracker-date text-muted" id="dayDate">Thursday, June 25, 2026</p>
+            </div>
+            <div class="tracker-nav">
+              <button id="prevDayBtn" class="btn btn-icon-only" aria-label="Previous day">‹</button>
+              <button id="nextDayBtn" class="btn btn-icon-only" aria-label="Next day">›</button>
+            </div>
+          </div>
+          
+          <div class="tracker-body">
+            <p class="quote-text" id="quoteText">"The only bad workout is the one that didn't happen."</p>
+            
+            <div class="checklist-header">
+              <h3>DAILY TASKS</h3>
+              <span class="checklist-count" id="checklistCount">0/5 Done</span>
+            </div>
+            
+            <ul class="habit-list" id="habitList">
+              <!-- Habit items generated dynamically by JS -->
+            </ul>
+
+            <div class="tracker-actions">
+              <button id="markFailedBtn" class="btn btn-danger w-full">
+                <span class="btn-icon">✗</span> Mark Day as Failed
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: 75‑Day Grid Visualizer -->
+      <section class="grid-column" aria-label="75-Day Challenge Progress Grid">
+        <div class="card grid-card">
+          <div class="grid-header">
+            <div>
+              <h2 class="section-title">Challenge Grid</h2>
+              <p class="text-muted">Click any day to view or record progress</p>
+            </div>
+            <div class="grid-legend">
+              <span class="legend-item"><span class="legend-dot status-future"></span>Locked</span>
+              <span class="legend-item"><span class="legend-dot status-current"></span>Active</span>
+              <span class="legend-item"><span class="legend-dot status-success"></span>Success</span>
+              <span class="legend-item"><span class="legend-dot status-fail"></span>Failed</span>
+            </div>
+          </div>
+          
+          <div class="day-grid" id="dayGrid">
+            <!-- 75 days will be generated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 75 Days Challenge • Forge your mind & body.</p>
+      <button id="footerResetBtn" class="reset-btn text-danger">Reset Entire Challenge</button>
+    </div>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Challenge Settings</h2>
+        <button class="modal-close" id="closeSettingsBtn" aria-label="Close settings">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Challenge Rules/Mode -->
+        <div class="settings-group">
+          <label class="settings-label">Challenge Mode</label>
+          <div class="toggle-container">
+            <div class="toggle-option">
+              <input type="radio" id="modeStrict" name="challengeMode" value="strict" checked />
+              <label for="modeStrict">
+                <strong>Strict Mode (Official 75 Hard)</strong>
+                <span class="help-text">Failing a single task resets your streak and Day progress back to Day 1.</span>
+              </label>
+            </div>
+            <div class="toggle-option">
+              <input type="radio" id="modeFlexible" name="challengeMode" value="flexible" />
+              <label for="modeFlexible">
+                <strong>Flexible Mode</strong>
+                <span class="help-text">Allows marking a day as "Failed" without resetting your overall progress.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Date -->
+        <div class="settings-group">
+          <label class="settings-label" for="startDateInput">Start Date</label>
+          <input type="date" id="startDateInput" class="form-control" />
+          <span class="help-text">Set when your 75 days challenge begins. This aligns dates for each grid day.</span>
+        </div>
+
+        <!-- Habits Manager -->
+        <div class="settings-group">
+          <div class="settings-header-flex">
+            <label class="settings-label">Daily Habits / Rules</label>
+            <button id="addHabitBtn" class="btn btn-small btn-primary">+ Add custom task</button>
+          </div>
+          <p class="help-text">Standard rules of the challenge are populated below. You can customize them or add your own.</p>
+          <ul class="settings-habit-list" id="settingsHabitList">
+            <!-- Custom Habits editor generated dynamically by JS -->
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveSettingsBtn" class="btn btn-primary w-full">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Habit Modal (Sub-modal) -->
+  <div class="modal-overlay modal-overlay-sub" id="addHabitModal">
+    <div class="modal modal-sub">
+      <div class="modal-header">
+        <h2>Add Custom Task</h2>
+        <button class="modal-close" id="closeAddHabitBtn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="newHabitName">Task Name</label>
+          <input type="text" id="newHabitName" class="form-control" placeholder="e.g. Meditate for 10 minutes" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newHabitIcon">Icon (Emoji)</label>
+          <input type="text" id="newHabitIcon" class="form-control" placeholder="🧘" value="📝" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="submitAddHabitBtn" class="btn btn-primary w-full">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay modal-overlay-sub" id="confirmModal">
+    <div class="modal modal-sub confirmation-dialog">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="text-danger">Are you sure?</h2>
+        <button class="modal-close" id="closeConfirmBtn" aria-label="Close dialog">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">This action cannot be undone. You will lose all your progress.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelConfirmBtn" class="btn btn-secondary">Cancel</button>
+        <button id="okConfirmBtn" class="btn btn-danger">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
